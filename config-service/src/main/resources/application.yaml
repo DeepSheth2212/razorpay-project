@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: config-service
+  cloud:
+    config:
+      server:
+        git:
+          uri: https://github.com/DeepSheth2212/distributed-razorpay-config
+          default-label: main
+          username: DeepSheth2212
+          password: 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
+
+server:
+  port: 8888

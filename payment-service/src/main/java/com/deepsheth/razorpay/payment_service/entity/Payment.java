@@ -1,0 +1,77 @@
+package com.deepsheth.razorpay.payment_service.entity;
+
+import com.deepsheth.razorpay.common_lib.entity.BaseEntity;
+import com.deepsheth.razorpay.common_lib.entity.Money;
+import com.deepsheth.razorpay.common_lib.enums.PaymentMethod;
+import com.deepsheth.razorpay.common_lib.enums.PaymentStatus;
+import jakarta.persistence.*;
+import lombok.*;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
+
+import java.time.LocalDateTime;
+import java.util.Map;
+import java.util.UUID;
+
+@Entity
+@Table(name = "payments", indexes = {
+        @Index(name = "idx_payment_order_id", columnList = "order_id"),
+        @Index(name = "idx_payment_merchant_id", columnList = "merchant_id")
+})
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class Payment extends BaseEntity {
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
+    private UUID id;
+
+    @Embedded
+    private Money amount;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "order_id", nullable = false)
+    private OrderRecord order;
+
+    @Column(nullable = false, name = "merchant_id")
+    private UUID merchantId;
+
+    @Column(nullable = false, name = "idempotency_key", length = 100)
+    private String idempotencyKey;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 30)
+    private PaymentStatus status;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private PaymentMethod method;
+
+    @Column(length = 100)
+    private String errorCode;
+
+    @Column(length = 200)
+    private String errorDescription;
+
+    @Column(length = 100)
+    private String bankReference;
+
+    @Column(length = 100)
+    private String processorReference;
+
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(name = "method_details", columnDefinition = "jsonb")
+    private Map<String, Object> methodDetails;
+
+    private LocalDateTime authorizedAt;
+
+    private LocalDateTime capturedAt;
+
+    private LocalDateTime failedAt;
+
+    private LocalDateTime refundedAt;
+
+    private LocalDateTime settledAt;
+}

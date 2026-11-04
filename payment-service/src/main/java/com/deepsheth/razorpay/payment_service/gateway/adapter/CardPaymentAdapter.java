@@ -1,0 +1,35 @@
+package com.deepsheth.razorpay.payment_service.gateway.adapter;
+
+import com.deepsheth.razorpay.common_lib.dto.VaultChargeRequest;
+import com.deepsheth.razorpay.payment_service.client.VaultServiceClient;
+import com.deepsheth.razorpay.payment_service.gateway.PaymentAdapter;
+import com.deepsheth.razorpay.payment_service.gateway.dto.PaymentRequest;
+import com.deepsheth.razorpay.payment_service.gateway.dto.PaymentResult;
+import com.deepsheth.razorpay.common_lib.dto.PaymentProcessorResponse;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Component;
+
+import java.util.UUID;
+
+@Component
+@RequiredArgsConstructor
+public class CardPaymentAdapter implements PaymentAdapter {
+    private final VaultServiceClient vaultServiceClient;
+
+    @Override
+    public PaymentResult initiate(PaymentRequest request) {
+        String token = (String) request.methodDetails().get("token");
+        PaymentProcessorResponse response = vaultServiceClient.charge(new VaultChargeRequest(request.paymentId(), token, request.amount(), request.methodDetails()));
+        return switch (response) {
+            case PaymentProcessorResponse.Success success -> new PaymentResult.Success(success.bankRef());
+            case PaymentProcessorResponse.Failure failure ->
+                    new PaymentResult.Failure(failure.errorCode(), failure.errorDescription());
+            case PaymentProcessorResponse.Pending pending -> new PaymentResult.Pending(pending.processorRef());
+        };
+    }
+
+    @Override
+    public PaymentResult capture(UUID paymentId) {
+        return new PaymentResult.Success("CARD_REF");
+    }
+}
