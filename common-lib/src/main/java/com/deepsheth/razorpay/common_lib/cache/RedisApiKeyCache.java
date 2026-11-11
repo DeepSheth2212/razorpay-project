@@ -1,15 +1,13 @@
-package com.deepsheth.razorpay.merchant_service.cache;
+package com.deepsheth.razorpay.common_lib.cache;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.redis.core.StringRedisTemplate;
-import org.springframework.stereotype.Component;
 import tools.jackson.databind.ObjectMapper;
 
 import java.time.Duration;
 import java.util.Optional;
 
-@Component
 @Slf4j
 @RequiredArgsConstructor
 public class RedisApiKeyCache implements ApiKeyCache {

@@ -3,3 +3,4 @@ com.deepsheth.razorpay.common_lib.audit.SharedAuditAutoConfiguration
 com.deepsheth.razorpay.common_lib.config.SharedKafkaAutoConfiguration
 com.deepsheth.razorpay.common_lib.util.SharedSecurityAutoConfiguration
 com.deepsheth.razorpay.common_lib.exception.SharedExceptionAutoConfiguration
+com.deepsheth.razorpay.common_lib.web.SharedWebFilterAutoConfiguration
